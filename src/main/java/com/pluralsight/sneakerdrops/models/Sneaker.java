@@ -6,14 +6,16 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PositiveOrZero;
 
 import java.math.BigDecimal;
 
 // One sneaker for sale. As an entity, this class is also a table:
 // the class is the table "sneakers", each field a column, each object a row.
+// The constraints (@NotBlank, @NotNull, @Min) are the rules a sneaker must follow.
+// They are checked when a controller method has @Valid on its @RequestBody.
 @Entity
 @Table(name = "sneakers")
 public class Sneaker {
@@ -32,7 +34,7 @@ public class Sneaker {
     private String model;
 
     @NotNull(message = "A price is required")
-    @PositiveOrZero(message = "The price can not be negative")
+    @Min(value = 0, message = "The price can not be negative")
     @Column(name = "price")
     private BigDecimal price;
 
