@@ -13,7 +13,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class SneakerServiceTest {
@@ -50,6 +50,20 @@ class SneakerServiceTest {
 
         // Assert
         assertNull(actual);
+    }
+
+    @Test
+    void create_DuplicateSneaker_ReturnsNullAndSavesNothing() {
+        // Arrange
+        Sneaker sneaker = new Sneaker(0, "Nike", "Air Max 90", new BigDecimal("130.00"), 2020, false);
+        when(sneakerRepository.existsByBrandAndModel(sneaker.getBrand(), sneaker.getModel())).thenReturn(true);
+
+        // Act
+        Sneaker actual = sneakerService.create(sneaker);
+
+        // Assert
+        assertNull(actual);
+        verify(sneakerRepository, never()).save(any(Sneaker.class));
     }
 }
 
