@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -37,6 +38,18 @@ class SneakerServiceTest {
 
         // Assert
         assertEquals(sneaker.getModel(), actual.getModel());
+    }
+
+    @Test
+    void getById_UnknownId_ReturnsNull() {
+        // Arrange
+        when(sneakerRepository.findById(999)).thenReturn(Optional.empty());
+
+        // Act
+        Sneaker actual = sneakerService.getById(999);
+
+        // Assert
+        assertNull(actual);
     }
 }
 
